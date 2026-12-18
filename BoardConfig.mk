@@ -6,7 +6,6 @@
 
 DEVICE_PATH := device/infinix/X6837
 KERNEL_PATH := $(DEVICE_PATH)-kernel
-COMMON_GKI_PATH := device/millennium/common-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
 
 # The fenrir bootloader compatibility patches in vendorsetup.sh are required:

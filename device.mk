@@ -185,10 +185,9 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # Enforce generic ramdisk allow list
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
-# FastbootD
+# FastbootD (fastbootd binary is shipped by vendor/lineage/config/common.mk)
 PRODUCT_PACKAGES += \
-    android.hardware.fastboot@1.1-impl-mock \
-    fastbootd
+    android.hardware.fastboot@1.1-impl-mock
 
 # Bypass Lock State for Fenrir
 # Consumed by the -DFASTBOOT_BYPASS_LOCK_STATE hunk that vendorsetup.sh applies
@@ -344,7 +343,6 @@ PRODUCT_PACKAGES += \
     SystemUIResTarget \
     TelephonyResTarget \
     TetheringConfigTarget \
-    OpenDeltaOverlayMT6789 \
     WifiResTarget
 
 # Permissions
@@ -430,16 +428,14 @@ include $(LOCAL_PATH)/vendor_logtag.mk
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
-# Radio
+# Radio (vendor.mediatek.hardware.{videotelephony@1.0_vendor,clientapi@1.0,rcs@2.0}
+# are packaged directly by vendor/infinix/X6837/X6837-vendor.mk)
 PRODUCT_PACKAGES += \
     android.hardware.radio.config@1.3.vendor \
     android.hardware.radio.deprecated@1.0.vendor \
     android.hardware.radio@1.6.vendor \
     vendor.mediatek.hardware.mtkradioex@2.0.vendor \
-    vendor.mediatek.hardware.mtkradioex@3.0.vendor \
-    vendor.mediatek.hardware.videotelephony@1.0.vendor \
-    vendor.mediatek.hardware.clientapi@1.0.vendor \
-    vendor.mediatek.hardware.rcs@2.0.vendor
+    vendor.mediatek.hardware.mtkradioex@3.0.vendor
 
 # Secure Element
 PRODUCT_PACKAGES += \
@@ -476,7 +472,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
-    hardware/mediatek/libaedv \
     hardware/nxp/nfc \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/google/interfaces \
