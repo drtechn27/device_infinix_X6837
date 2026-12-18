@@ -54,8 +54,9 @@ are required and have `lineage-24.0` branches:
 
 | Path | Repo | Branch | Notes |
 | ---- | ---- | ------ | ----- |
-| `hardware/mediatek` | [halcyonproject/hardware_mediatek](https://github.com/halcyonproject/hardware_mediatek) | `17.0` | **Must be a tree that still carries `aidl/codec2`.** `LineageOS/android_hardware_mediatek@lineage-24.0` dropped `aidl/codec2` entirely, but `device.mk` still packages `android.hardware.media.c2-mtk-service` and sets the `android_hardware_mediatek_codec2` soong config, so the build fails against the upstream tree. `halcyonproject/hardware_mediatek` is otherwise byte-identical to `LineageOS/android_hardware_mediatek@lineage-24.0` for all 763 shared files and adds exactly the 7 `aidl/codec2` files. |
-| `device/mediatek` | [LineageOS/android_device_mediatek](https://github.com/LineageOS/android_device_mediatek) | `lineage-24.0` | BoardConfig includes `device/mediatek/sepolicy_vndr/SEPolicy.mk`, so `device/mediatek` is needed too |
+| `hardware/mediatek` | [halcyonproject/hardware_mediatek](https://github.com/halcyonproject/hardware_mediatek) | `17.0` | **Must be a tree that still carries `aidl/codec2` and `wlan/libwifi-hal-wrapper`.** `LineageOS/android_hardware_mediatek@lineage-24.0` dropped both `aidl/codec2` and `wlan/libwifi-hal-wrapper`, which `device.mk` still packages. |
+| `device/mediatek/sepolicy_vndr` | [LineageOS/android_device_mediatek_sepolicy_vndr](https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr) | `lineage-24.0` | BoardConfig includes `device/mediatek/sepolicy_vndr/SEPolicy.mk` |
+| `vendor/sony/dolby` | [god-dark-z/hardware_dolby_lunaris](https://github.com/god-dark-z/hardware_dolby_lunaris) | `infinityX` | `device.mk` inherits `vendor/sony/dolby/setup.mk` for Dolby Atmos |
 | `device/infinix/X6837-kernel` | your kernel repo | — | must provide `ramdisk/modules.load` and `vendor_dlkm/modules.load` |
 
 The init action
